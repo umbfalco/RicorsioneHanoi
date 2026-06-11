@@ -1,0 +1,1251 @@
+/* ============================================
+   STYLE.CSS — Algoritmi Explorer
+   Foglio di stile con accessibilità BES/DSA
+   CSS3 puro — Nessun framework
+   ============================================ */
+
+/* --- 1. RESET GLOBALE ---
+   Azzeriamo margini e padding di default del browser.
+   box-sizing: border-box fa sì che padding e bordi
+   siano inclusi nella larghezza/altezza dichiarata. */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- BODY ---
+   Font Arial per alta leggibilità (BES/DSA).
+   Sfondo crema #fdfbf7: riduce affaticamento visivo.
+   Interlinea 1.6 e letter-spacing 0.05em facilitano
+   la lettura per studenti con dislessia. */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fdfbf7;
+  color: #1a1a1a;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+}
+
+/* --- 2. MENU LATERALE (Sidebar) ---
+   Pannello fisso a sinistra, inizialmente nascosto
+   fuori schermo con transform. Si apre aggiungendo
+   la classe "aperto" tramite JavaScript. */
+.menuLaterale {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background-color: #2c3e50;
+  color: #ffffff;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Quando il menu è aperto, lo facciamo scorrere in vista */
+.menuLaterale.aperto {
+  transform: translateX(0);
+}
+
+/* Intestazione del menu: titolo + pulsante chiudi */
+.intestazioneMenu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px;
+  border-bottom: 1px solid #3d566e;
+}
+
+.titoloMenu {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Pulsante chiudi (×) nel menu laterale */
+.btnChiudiMenu {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.btnChiudiMenu:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.btnChiudiMenu:focus {
+  outline: 2px solid #f39c12;
+  outline-offset: 2px;
+}
+
+/* Lista dei link del menu (senza pallini) */
+.listaMenu {
+  list-style: none;
+  padding: 12px 0;
+}
+
+/* Singolo link di navigazione del menu */
+.linkMenu {
+  display: block;
+  padding: 14px 20px;
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, padding-left 0.2s;
+  border-left: 4px solid transparent;
+}
+
+.linkMenu:hover {
+  background-color: #34495e;
+  padding-left: 26px;
+  border-left-color: #3498db;
+}
+
+/* Link attivo (pagina corrente): evidenziato con bordo blu */
+.linkMenu.linkAttivo {
+  background-color: #1a252f;
+  border-left-color: #3498db;
+  font-weight: bold;
+}
+
+.linkMenu:focus {
+  outline: 2px solid #f39c12;
+  outline-offset: -2px;
+}
+
+/* Overlay scuro dietro il menu (su mobile) */
+.overlayMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Overlay attivo: visibile e cliccabile */
+.overlayMenu.attivo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Pulsante hamburger (?) per aprire il menu */
+.btnApriMenu {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 1.4rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.2s;
+}
+
+.btnApriMenu:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.btnApriMenu:focus {
+  outline: 3px solid #f39c12;
+  outline-offset: 2px;
+}
+
+/* --- 3. HEADER ---
+   Sfondo scuro con testo bianco per contrasto elevato.
+   Position relative per posizionare il pulsante hamburger. */
+header {
+  background-color: #2c3e50;
+  color: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+  position: relative;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+/* Sottotitolo in corsivo con grigio chiaro */
+.sottotitolo {
+  font-style: italic;
+  color: #cfd8dc;
+  font-size: 1.1rem;
+}
+
+/* --- 3. SEZIONE CONTROLLI ---
+   Flexbox con wrap: i controlli vanno a capo
+   automaticamente su schermi piccoli. */
+.sezioneControlli {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+/* --- 4. PULSANTI ---
+   Bordi arrotondati, transizione al hover,
+   outline colorato al focus per navigazione da tastiera. */
+button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  transition: filter 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+/* Focus visibile: fondamentale per accessibilit? tastiera */
+button:focus {
+  outline: 3px solid #f39c12;
+  outline-offset: 2px;
+}
+
+/* Colori specifici per ogni pulsante */
+#btnGeneraArray {
+  background-color: #27ae60;
+}
+
+#btnAvviaBubbleSort {
+  background-color: #2980b9;
+}
+
+#btnAvviaSelectionSort {
+  background-color: #8e44ad;
+}
+
+#btnFerma {
+  background-color: #e74c3c;
+}
+
+/* --- 5. SLIDER ---
+   Layout orizzontale per label + cursore.
+   accent-color colora la maniglia dello slider. */
+.controlloSlider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controlloSlider label {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.controlloSlider input[type="range"] {
+  width: 150px;
+  accent-color: #2980b9;
+}
+
+/* --- 6. CONTENITORE BARRE ---
+   Area di visualizzazione dell'array come istogramma.
+   flex-end: le barre partono dal basso verso l'alto. */
+.contenitore-barre {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  min-height: 350px;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+/* --- 7. BARRE ---
+   Ogni barra rappresenta un elemento dell'array.
+   I colori cambiano in base allo stato dell'algoritmo:
+   - blu (#3498db): stato normale
+   - rosso (#e74c3c): confronto in corso
+   - arancione (#f39c12): scambio avvenuto
+   - verde (#27ae60): posizione finale (ordinata) */
+.barra {
+  background-color: #3498db;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.15s ease;
+  /* Posizionamento relativo per l'etichetta numerica sopra la barra */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Etichetta con il valore numerico sopra ogni barra.
+   Mostra il numero che rappresenta l'elemento dell'array. */
+.barra .etichettaValore {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #1a1a1a;
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  pointer-events: none;
+}
+
+/* Durante il confronto: il numero diventa rosso e piu' grande */
+.barra.confronto .etichettaValore {
+  color: #e74c3c;
+  font-size: 0.8rem;
+}
+
+/* Durante lo scambio: il numero diventa arancione */
+.barra.scambio .etichettaValore {
+  color: #f39c12;
+  font-size: 0.8rem;
+}
+
+/* Posizione finale: il numero diventa verde */
+.barra.ordinata .etichettaValore {
+  color: #27ae60;
+}
+
+.barra.confronto {
+  background-color: #e74c3c;
+}
+
+.barra.scambio {
+  background-color: #f39c12;
+}
+
+/* Selection Sort: il minimo provvisorio è viola (#8e44ad).
+   Questo colore è diverso dal rosso (confronto) e dall'arancione
+   (scambio) per permettere allo studente di distinguere
+   chiaramente i tre stati visivi. */
+.barra.minimoCorrente {
+  background-color: #8e44ad;
+  box-shadow: 0 0 8px rgba(142, 68, 173, 0.6);
+}
+
+/* Etichetta numerica sopra il minimo corrente: viola */
+.barra.minimoCorrente .etichettaValore {
+  color: #8e44ad;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.barra.ordinata {
+  background-color: #27ae60;
+}
+
+/* --- 8. FOOTER --- */
+footer {
+  text-align: center;
+  padding: 16px;
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+/* --- 9. PANNELLO SPIEGAZIONE ---
+   Area sotto le barre che mostra in tempo reale
+   la legenda colori, i contatori e il log dei passaggi.
+   Aiuta gli studenti a capire cosa sta succedendo. */
+.pannelloSpiegazione {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  padding: 0 20px;
+}
+
+/* --- 9.1 LEGENDA COLORI ---
+   Mostra il significato di ogni colore usato nelle barre.
+   Essenziale per studenti con BES: non basarsi solo sul colore,
+   ma anche sul testo associato. */
+.legenda {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+}
+
+.titoloLegenda {
+  font-size: 1rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.vociLegenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.voceLegenda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* Quadratino colorato nella legenda */
+.indicatoreColore {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.coloreNormale   { background-color: #3498db; }
+.coloreConfronto { background-color: #e74c3c; }
+.coloreScambio   { background-color: #f39c12; }
+.coloreMinimo    { background-color: #8e44ad; }
+.coloreOrdinata  { background-color: #27ae60; }
+
+/* --- 9.2 CONTATORI ---
+   Mostrano passata corrente, numero di confronti e scambi.
+   Aggiornati in tempo reale durante l'animazione. */
+.contatori {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.contatore {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.etichettaContatore {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.valoreContatore {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2980b9;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* --- 9.3 LOG DEI PASSAGGI ---
+   Pannello scrollabile che mostra riga per riga cosa fa
+   l'algoritmo: confronti, scambi, posizioni definitive.
+   Auto-scroll verso il basso ad ogni nuova riga. */
+.logPassaggi {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  scroll-behavior: smooth;
+}
+
+.messaggioIniziale {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* Singola riga del log: icona colorata + testo */
+.rigaLog {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #f0f0f0;
+  animation: comparsa 0.2s ease;
+}
+
+.rigaLog:last-child {
+  border-bottom: none;
+}
+
+/* Animazione di comparsa delle righe del log */
+@keyframes comparsa {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Pallino colorato a sinistra di ogni riga log */
+.pallinoLog {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* Testo della riga log */
+.testoLog {
+  flex: 1;
+  color: #1a1a1a;
+}
+
+/* Colori specifici per tipo di riga log */
+.rigaLog.logInizio     .pallinoLog { background-color: #2980b9; }
+.rigaLog.logPassata    .pallinoLog { background-color: #2c3e50; }
+.rigaLog.logConfronto  .pallinoLog { background-color: #e74c3c; }
+.rigaLog.logScambio    .pallinoLog { background-color: #f39c12; }
+.rigaLog.logNoScambio  .pallinoLog { background-color: #95a5a6; }
+.rigaLog.logMinimo     .pallinoLog { background-color: #8e44ad; }
+.rigaLog.logOrdinata   .pallinoLog { background-color: #27ae60; }
+.rigaLog.logFine       .pallinoLog { background-color: #27ae60; box-shadow: 0 0 6px rgba(39,174,96,0.5); }
+
+/* Testo evidenziato per scambio e fine */
+.rigaLog.logScambio .testoLog  { font-weight: bold; }
+.rigaLog.logFine    .testoLog  { font-weight: bold; color: #27ae60; }
+.rigaLog.logMinimo  .testoLog  { color: #8e44ad; }
+
+/* Numeri evidenziati inline nel testo del log */
+.evidenziato {
+  font-weight: bold;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.92rem;
+}
+
+.evidenziato.evConfronto { background-color: #fde8e8; color: #c0392b; }
+.evidenziato.evScambio   { background-color: #fff5e0; color: #e67e22; }
+.evidenziato.evMinimo    { background-color: #f3e5f5; color: #8e44ad; }
+.evidenziato.evOrdinata  { background-color: #e8f8f0; color: #27ae60; }
+
+/* --- 9. GRUPPI CONTROLLI ---
+   Raggruppamento logico di pulsanti e slider. */
+.gruppoPulsanti,
+.gruppoSlider {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===================================================
+   10. TORRE DI HANOI — Layout Dashboard Fullscreen
+   Tutto deve rientrare in 100vh senza scroll,
+   per permettere screenshot per presentazioni.
+   =================================================== */
+
+/* --- DASHBOARD WRAPPER ---
+   Occupa l'intero viewport. Usa CSS Grid con 3 righe:
+   header (auto) | main (si espande) | barra inferiore (150px). */
+.hanoiDashboard {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr 150px;
+  overflow: hidden;
+  background-color: #fdfbf7;
+}
+
+/* --- HEADER COMPATTO ---
+   Titolo + controlli su una sola riga.
+   Pulsanti e slider inline accanto al titolo. */
+.hanoiHeader {
+  background-color: #2c3e50;
+  color: #ffffff;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.hanoiHeader h1 {
+  font-size: 1.2rem;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.hanoiHeader .btnApriMenu {
+  position: static;
+  transform: none;
+  padding: 4px 8px;
+  font-size: 1.1rem;
+}
+
+/* Controlli inline nell'header */
+.hanoiControlliInline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: nowrap;
+}
+
+.hanoiControlliInline button {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+/* Slider compatti inline nell'header */
+.controlloSliderCompatto {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.controlloSliderCompatto label {
+  font-weight: normal;
+  font-size: 0.78rem;
+}
+
+.controlloSliderCompatto input[type="range"] {
+  width: 80px;
+  accent-color: #f39c12;
+  height: 16px;
+}
+
+/* --- AREA PRINCIPALE: 3 colonne ---
+   Sinistra (info) | Centro (pioli) | Destra (log, più larga) */
+.hanoiMain {
+  display: grid;
+  grid-template-columns: 220px 1fr 320px;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+  min-height: 0;  /* Fondamentale per impedire overflow in grid */
+}
+
+/* --- COLONNA SINISTRA: card impilate --- */
+.hanoiColonnaSx {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Card compatte per la colonna sinistra */
+.hanoiCardCompatta {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.hanoiTitoloCard {
+  font-size: 0.85rem;
+  color: #2c3e50;
+  margin-bottom: 6px;
+  border-bottom: 2px solid #2980b9;
+  padding-bottom: 4px;
+}
+
+/* Tabella complessita' compatta */
+.hanoiTabellaCompatta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.hanoiTabellaCompatta th,
+.hanoiTabellaCompatta td {
+  border: 1px solid #ddd;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.hanoiTabellaCompatta th {
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-size: 0.72rem;
+}
+
+.hanoiTabellaCompatta .rigaEvidenziata {
+  background-color: #eaf6ff;
+}
+
+.notaCompatta {
+  font-size: 0.72rem;
+  color: #555;
+  margin-top: 6px;
+  padding: 4px 6px;
+  background-color: #fff8e1;
+  border-left: 3px solid #f39c12;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Contatori compatti */
+.hanoiContatori {
+  display: flex;
+  gap: 6px;
+}
+
+.hanoiContatore {
+  flex: 1;
+  text-align: center;
+  background-color: #f4f4f4;
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+
+.hanoiContatoreLabel {
+  display: block;
+  font-size: 0.65rem;
+  color: #666;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.hanoiContatoreValore {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2980b9;
+  line-height: 1.2;
+}
+
+/* Mini-didattica */
+.hanoiDidattica p {
+  font-size: 0.75rem;
+  margin-bottom: 3px;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+/* --- COLONNA CENTRALE: Area pioli ---
+   Altezza limitata, non prende tutto il viewport. */
+.hanoiAreaPioli {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 12px 12px 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Piolo: altezza adattiva ma contenuta */
+.hanoiAreaPioli .piolo {
+  min-height: 120px;
+  max-height: 340px;
+  height: 100%;
+  width: 180px;
+}
+
+.hanoiAreaPioli .colonnaPiolo {
+  height: 100%;
+  max-height: 380px;
+}
+
+.hanoiAreaPioli .etichettaPiolo {
+  margin-top: 4px;
+  font-size: 0.82rem;
+}
+
+/* --- COLONNA DESTRA: Log dei passaggi --- */
+.hanoiColonnaDx {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Pannello Log nella colonna destra */
+.hanoiPannelloLog {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hanoiPannelloLog .titoloPannello {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+/* Log nella colonna destra: occupa tutto lo spazio e scrolla */
+.hanoiLogColonna {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.hanoiLogColonna .messaggioIniziale {
+  padding: 8px 0;
+  font-size: 0.8rem;
+}
+
+/* --- BARRA INFERIORE: Call Stack + Memoria affiancati --- */
+.hanoiBarraInferiore {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 6px 10px;
+  background-color: #f4f4f4;
+  border-top: 2px solid #2c3e50;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Pannelli compatti nella barra inferiore */
+.hanoiPannelloBottom {
+  border-radius: 8px;
+  padding: 6px 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hanoiPannelloBottom .titoloPannello {
+  font-size: 0.78rem;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.sottotitoloPannello {
+  font-size: 0.65rem;
+  font-weight: normal;
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.hanoiPannelloBottom .infoMemoria {
+  font-size: 0.7rem;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.hanoiPannelloBottom .contenitoreCallStack {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.hanoiPannelloBottom .contenitoreMemoria {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+
+/* Colonna singolo piolo: contiene piolo + etichetta */
+.colonnaPiolo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Etichetta sotto il piolo (A, B, C) */
+.etichettaPiolo {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Piolo: asta verticale con flex column-reverse
+   (primo figlio = base, ultimo figlio = cima) */
+.piolo {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: 220px;
+  min-height: 280px;
+  position: relative;
+  padding-bottom: 10px;
+  /* Asta centrale via gradiente */
+  background: linear-gradient(
+    to right,
+    transparent 48%, #6d5c48 48%,
+    #6d5c48 52%, transparent 52%
+  );
+  /* Base solida */
+  border-bottom: 6px solid #6d5c48;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Singolo disco */
+.disco {
+  height: 28px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: default;
+  position: relative;
+  z-index: 1;
+}
+
+/* Etichetta numero disco (bianca, visibile su sfondi colorati) */
+.etichettaDisco {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.8rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Disco attivo: glow durante il prelievo */
+.discoAttivo {
+  transform: scale(1.1);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.6),
+              0 0 24px currentColor;
+  z-index: 10;
+}
+
+/* Disco in volo: estratto dal flusso e animato con position fixed.
+   La transition permette il movimento fluido tra le 3 fasi:
+   Fase 1 (sale)  -> Fase 2 (si sposta orizzontalmente) -> Fase 3 (scende).
+   La durata viene sovrascritta da JavaScript per sincronizzarla con lo slider. */
+.discoInVolo {
+  position: fixed;
+  z-index: 100;
+  transition: left 0.3s ease-in-out, top 0.3s ease-in-out;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35),
+              0 0 12px currentColor;
+  filter: brightness(1.15);
+}
+
+/* Disco appena posizionato: animazione bounce */
+.discoSpostato {
+  animation: discoArrivato 0.4s ease;
+}
+
+@keyframes discoArrivato {
+  0%   { transform: translateY(-20px); opacity: 0.7; }
+  60%  { transform: translateY(4px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* --- PANNELLO CALL STACK --- */
+.pannelloCallStack {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+.titoloPannello {
+  font-size: 1.1rem;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.descrizionePannello {
+  font-size: 0.85rem;
+  color: #666666;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+/* Contenitore scrollabile dei blocchi del call stack */
+.contenitoreCallStack {
+  max-height: 250px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Singolo blocco chiamata nel call stack */
+.bloccoChiamata {
+  background-color: #f8f9fa;
+  border-left: 4px solid #3498db;
+  border-radius: 0 6px 6px 0;
+  padding: 5px 8px;
+  margin-bottom: 4px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.3s ease, transform 0.3s ease,
+              background-color 0.3s ease;
+}
+
+/* Nome della funzione chiamata */
+.nomeChiamata {
+  color: #2c3e50;
+  font-weight: bold;
+  word-break: break-all;
+  flex: 1;
+  font-size: 0.68rem;
+}
+
+/* Badge livello di ricorsione */
+.livelloChiamata {
+  color: #7f8c8d;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+/* Badge di stato della chiamata */
+.statoChiamata {
+  font-size: 0.6rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* Stato: Attiva (la funzione e' in esecuzione) */
+.statoChiamata.attiva {
+  background-color: #d4edfc;
+  color: #2980b9;
+}
+
+/* Stato: Completata (la funzione ha finito, sta per uscire dallo stack) */
+.statoChiamata.completata {
+  background-color: #d5f5e3;
+  color: #27ae60;
+}
+
+/* Blocco in uscita: fade-out con sfondo rosso chiaro */
+.bloccoChiamata.inUscita {
+  opacity: 0;
+  transform: translateX(20px);
+  background-color: #fde8e8;
+}
+
+/* --- PANNELLO MEMORIA --- */
+.pannelloMemoria {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Info memoria: frame attivi e profondità max */
+.infoMemoria {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: #2c3e50;
+}
+
+/* Contenitore scrollabile dei frame — sfondo scuro stile terminale */
+.contenitoreMemoria {
+  background-color: #1a1a2e;
+  border-radius: 8px;
+  padding: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Singolo frame di memoria */
+.frameMemoria {
+  background-color: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  transition: opacity 0.3s ease, transform 0.3s ease,
+              background-color 0.3s ease;
+}
+
+/* Indirizzo esadecimale fittizio (rosso acceso) */
+.indirizzoFrame {
+  color: #e94560;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+/* Nome funzione nel frame (ciano) */
+.nomeFunzioneFrame {
+  color: #53d8fb;
+  margin: 2px 0;
+}
+
+/* Variabili locali nel frame (giallo) */
+.variabiliFrame {
+  color: #f1c40f;
+  font-size: 0.75rem;
+}
+
+/* Frame in uscita: flash rosso di deallocazione */
+.frameMemoria.inUscita {
+  background-color: #3d0000;
+  border-color: #e94560;
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+
+/* Colori pulsanti Hanoi */
+#btnAvviaHanoi  { background-color: #27ae60; }
+#btnFermaHanoi  { background-color: #e74c3c; }
+#btnResetHanoi  { background-color: #2980b9; }
+
+/* Pallini nel log specifici per Hanoi */
+.rigaLog.logMossa      .pallinoLog { background-color: #f39c12; }
+.rigaLog.logRicorsione .pallinoLog { background-color: #3498db; }
+.rigaLog.logCasoBase   .pallinoLog { background-color: #9b59b6; }
+
+/* Evidenziato per le mosse nel log */
+.evidenziato.evMossa {
+  background-color: #fff5e0;
+  color: #e67e22;
+}
+
+/* --- RESPONSIVE TABLET (Hanoi dashboard) --- */
+@media (max-width: 1100px) {
+  .hanoiMain {
+    grid-template-columns: 180px 1fr 260px;
+  }
+  .hanoiAreaPioli .piolo {
+    width: 140px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hanoiDashboard {
+    height: auto;
+    min-height: 100vh;
+  }
+  .hanoiMain {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .hanoiHeader {
+    flex-wrap: wrap;
+  }
+  .hanoiControlliInline {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+  .hanoiAreaPioli .piolo {
+    width: 100%;
+  }
+}
+
+/* --- 11. RESPONSIVE (schermi <= 600px) ---
+   Riduciamo dimensioni per smartphone e tablet. */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  .sezioneControlli {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .contenitore-barre {
+    min-height: 250px;
+    padding: 12px;
+    margin: 12px 8px;
+  }
+
+  /* Il menu laterale occupa tutta la larghezza su mobile */
+  .menuLaterale {
+    width: 100%;
+  }
+
+  /* Pannello spiegazione: adattamento mobile */
+  .pannelloSpiegazione {
+    padding: 0 8px;
+  }
+
+  .vociLegenda {
+    gap: 10px;
+  }
+
+  .voceLegenda {
+    font-size: 0.8rem;
+  }
+
+  .contatori {
+    gap: 8px;
+  }
+
+  .contatore {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .logPassaggi {
+    max-height: 160px;
+    font-size: 0.8rem;
+  }
+}

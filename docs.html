@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentazione — Algoritmi Explorer</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fdfbf7; color: #1a1a1a; line-height: 1.6; letter-spacing: 0.05em; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #2980b9; padding-bottom: 8px; }
+        h2 { color: #2980b9; margin-top: 28px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #2c3e50; color: #fff; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-size: 0.95rem; }
+        .sezione { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+
+<h1>📘 Documentazione Tecnica &mdash; Algoritmi Explorer</h1>
+<p><em>Ultimo aggiornamento: 6 giugno 2026</em></p>
+
+<div class="sezione">
+    <h2>1. Architettura dell'Applicazione</h2>
+    <p>Applicazione web didattica realizzata con HTML5, CSS3 e Vanilla JavaScript (nessun framework). Dotata di menu laterale (sidebar) per la navigazione tra le pagine.</p>
+    <table>
+        <tr><th>File</th><th>Ruolo</th></tr>
+        <tr><td><code>index.html</code></td><td>Struttura: sidebar di navigazione, header con hamburger, controlli (4 pulsanti + 2 slider), contenitore barre, pannello spiegazione (legenda + contatori + log passaggi), footer</td></tr>
+        <tr><td><code>style.css</code></td><td>Stile CSS3 con accessibilità BES/DSA, responsive, sidebar, pannello spiegazione, stati colorati delle barre (blu, rosso, arancione, viola, verde)</td></tr>
+        <tr><td><code>app.js</code></td><td>Logica: generazione array, Bubble Sort e Selection Sort animati con log grafico dei passaggi, gestione menu laterale, gestione eventi</td></tr>
+        <tr><td><code>docs.html</code></td><td>Documentazione tecnica (questo file)</td></tr>
+        <tr><td><code>valutazione.html</code></td><td>Rubrica di valutazione delle competenze &mdash; Piano della Prova di Laboratorio</td></tr>
+        <tr><td><code>hanoi.html</code></td><td>Pagina Torre di Hanoi: layout grid a 2 colonne (pioli + pannelli), sezione didattica, slider dischi/velocità, contatori, log, tabella complessità</td></tr>
+        <tr><td><code>hanoi.js</code></td><td>Logica: ricorsione animata Torre di Hanoi, Call Stack visivo (blocchi impilati), visualizzazione Memoria (stack frames con indirizzi fittizi), gestione eventi</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>2. Componenti dell'Interfaccia</h2>
+    <table>
+        <tr><th>ID / Classe</th><th>Tipo</th><th>Descrizione</th></tr>
+        <tr><td><code>#menuLaterale</code></td><td>Nav</td><td>Sidebar di navigazione a scomparsa con link a Home, Documentazione e Rubrica Valutazione</td></tr>
+        <tr><td><code>#btnApriMenu</code></td><td>Pulsante</td><td>Pulsante hamburger (☰) nell'header per aprire il menu laterale</td></tr>
+        <tr><td><code>#btnChiudiMenu</code></td><td>Pulsante</td><td>Pulsante chiudi (×) dentro il menu laterale</td></tr>
+        <tr><td><code>#overlayMenu</code></td><td>Div</td><td>Overlay scuro semitrasparente attivo quando il menu è aperto</td></tr>
+        <tr><td><code>#btnGeneraArray</code></td><td>Pulsante</td><td>Genera un nuovo array casuale e visualizza le barre</td></tr>
+        <tr><td><code>#btnAvviaBubbleSort</code></td><td>Pulsante</td><td>Avvia l'animazione dell'algoritmo Bubble Sort</td></tr>
+        <tr><td><code>#btnAvviaSelectionSort</code></td><td>Pulsante</td><td>Avvia l'animazione dell'algoritmo Selection Sort</td></tr>
+        <tr><td><code>#btnFerma</code></td><td>Pulsante</td><td>Interrompe l'esecuzione (interruzione cooperativa)</td></tr>
+        <tr><td><code>#sliderDimensione</code></td><td>Slider</td><td>Regola il numero di elementi nell'array (5-50)</td></tr>
+        <tr><td><code>#sliderVelocita</code></td><td>Slider</td><td>Regola la velocità dell'animazione in ms (10-500)</td></tr>
+        <tr><td><code>#contenitoreBarre</code></td><td>Div</td><td>Contenitore flex che ospita le barre verticali</td></tr>
+        <tr><td><code>.pannelloSpiegazione</code></td><td>Section</td><td>Pannello sotto le barre: contiene legenda colori, contatori in tempo reale e log dei passaggi</td></tr>
+        <tr><td><code>.legenda</code></td><td>Div</td><td>Legenda visiva che associa ogni colore al suo significato (normale, confronto, scambio, minimo, ordinata)</td></tr>
+        <tr><td><code>.contatori</code></td><td>Div</td><td>Tre contatori aggiornati in tempo reale: passata corrente, numero confronti, numero scambi</td></tr>
+        <tr><td><code>#logPassaggi</code></td><td>Div (role=log)</td><td>Log scrollabile dei passaggi: ogni azione dell'algoritmo viene descritta con pallino colorato e testo esplicativo</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>3. Funzioni principali (app.js)</h2>
+    <table>
+        <tr><th>Funzione</th><th>Descrizione</th></tr>
+        <tr><td><code>generaArrayCasuale(dimensione)</code></td><td>Crea un array di interi casuali [5, 300] e chiama disegnaBarre()</td></tr>
+        <tr><td><code>disegnaBarre()</code></td><td>Rappresenta l'array come barre &lt;div&gt; con altezza proporzionale al valore e &lt;span&gt; con etichetta numerica</td></tr>
+        <tr><td><code>attendi(ms)</code></td><td>Promise-based delay per animazioni asincrone (async/await)</td></tr>
+        <tr><td><code>resettaPannelloPassaggi()</code></td><td>Azzera i contatori (passata, confronti, scambi) e svuota il log dei passaggi</td></tr>
+        <tr><td><code>aggiornaContatori()</code></td><td>Sincronizza i contatori numerici con gli elementi DOM visualizzati</td></tr>
+        <tr><td><code>aggiungiPassaggio(tipo, messaggio)</code></td><td>Inserisce una riga colorata nel log con pallino (tipo) e testo HTML (messaggio). Auto-scroll verso il basso.</td></tr>
+        <tr><td><code>avviaBubbleSort()</code></td><td>Esegue Bubble Sort animato con log grafico passo-passo, contatori in tempo reale e ottimizzazione flag</td></tr>
+        <tr><td><code>avviaSelectionSort()</code></td><td>Esegue Selection Sort animato con log grafico passo-passo: ricerca minimo, scambio, posizione definitiva</td></tr>
+        <tr><td><code>fermaEsecuzione()</code></td><td>Imposta il flag di interruzione cooperativa</td></tr>
+        <tr><td><code>gestisciMenuLaterale()</code></td><td>Gestisce apertura/chiusura del menu laterale e dell'overlay tramite classi CSS</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>4. Algoritmi &mdash; Complessità Computazionale (Big-O)</h2>
+
+    <h3>4.1 Bubble Sort</h3>
+    <p>Confronta coppie di elementi adiacenti e li scambia se nell'ordine sbagliato. Ripete fino a quando l'array è ordinato.</p>
+    <table>
+        <tr><th>Caso</th><th>Complessità</th></tr>
+        <tr><td>Caso migliore (array già ordinato, con flag)</td><td><strong>O(n)</strong></td></tr>
+        <tr><td>Caso medio</td><td><strong>O(n²)</strong></td></tr>
+        <tr><td>Caso peggiore (array invertito)</td><td><strong>O(n²)</strong></td></tr>
+        <tr><td>Complessità spaziale</td><td><strong>O(1)</strong> &mdash; in place</td></tr>
+        <tr><td>Stabile?</td><td>Sì</td></tr>
+    </table>
+
+    <h3>4.2 Selection Sort</h3>
+    <p>Ad ogni passata, cerca l'elemento più piccolo nella parte non ordinata dell'array e lo scambia con il primo elemento non ordinato. Fa sempre n(n-1)/2 confronti.</p>
+    <table>
+        <tr><th>Caso</th><th>Complessità</th></tr>
+        <tr><td>Caso migliore</td><td><strong>O(n²)</strong> &mdash; nessuna ottimizzazione possibile</td></tr>
+        <tr><td>Caso medio</td><td><strong>O(n²)</strong></td></tr>
+        <tr><td>Caso peggiore</td><td><strong>O(n²)</strong></td></tr>
+        <tr><td>Complessità spaziale</td><td><strong>O(1)</strong> &mdash; in place</td></tr>
+        <tr><td>Numero scambi</td><td><strong>O(n)</strong> &mdash; al massimo n-1 scambi (meno del Bubble Sort)</td></tr>
+        <tr><td>Stabile?</td><td>No &mdash; può invertire l'ordine di elementi con valore uguale</td></tr>
+    </table>
+
+    <h3>4.3 Confronto Bubble Sort vs Selection Sort</h3>
+    <table>
+        <tr><th>Proprietà</th><th>Bubble Sort</th><th>Selection Sort</th></tr>
+        <tr><td>Confronti (caso peggiore)</td><td>O(n²)</td><td>O(n²)</td></tr>
+        <tr><td>Scambi (caso peggiore)</td><td>O(n²)</td><td>O(n) &mdash; più efficiente</td></tr>
+        <tr><td>Caso migliore</td><td>O(n) con flag</td><td>O(n²) sempre</td></tr>
+        <tr><td>Stabilità</td><td>Sì</td><td>No</td></tr>
+        <tr><td>Adattività</td><td>Sì (si ferma prima se ordinato)</td><td>No</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>5. Classi CSS per le Barre</h2>
+    <table>
+        <tr><th>Classe</th><th>Colore</th><th>Significato</th></tr>
+        <tr><td><code>.barra</code></td><td>#3498db (blu)</td><td>Stato normale</td></tr>
+        <tr><td><code>.barra.confronto</code></td><td>#e74c3c (rosso)</td><td>Elementi confrontati</td></tr>
+        <tr><td><code>.barra.scambio</code></td><td>#f39c12 (arancione)</td><td>Elementi scambiati</td></tr>
+        <tr><td><code>.barra.minimoCorrente</code></td><td>#8e44ad (viola)</td><td>Minimo provvisorio nel Selection Sort</td></tr>
+        <tr><td><code>.barra.ordinata</code></td><td>#27ae60 (verde)</td><td>Posizione finale</td></tr>
+        <tr><td><code>.barra .etichettaValore</code></td><td>#1a1a1a (testo)</td><td>Valore numerico sopra la barra, animato durante confronto/scambio</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>6. Pannello Spiegazione Grafica</h2>
+    <p>Sotto le barre è presente un pannello didattico che guida lo studente passo per passo durante l'esecuzione dell'algoritmo. È composto da tre aree:</p>
+    <h3>6.1 Legenda Colori</h3>
+    <p>Associa visivamente ogni colore delle barre al suo significato, con quadratino colorato + testo. Conforme alle linee guida BES: non basarsi solo sul colore.</p>
+    <h3>6.2 Contatori in Tempo Reale</h3>
+    <table>
+        <tr><th>Contatore</th><th>ID</th><th>Descrizione</th></tr>
+        <tr><td>📋 Passata</td><td><code>#contatorePassata</code></td><td>Numero della passata corrente del ciclo esterno</td></tr>
+        <tr><td>🔍 Confronti</td><td><code>#contatoreConfronti</code></td><td>Numero totale di confronti eseguiti (incrementato ad ogni iterazione del ciclo interno)</td></tr>
+        <tr><td>🔄 Scambi</td><td><code>#contatoreScambi</code></td><td>Numero totale di scambi eseguiti</td></tr>
+    </table>
+    <h3>6.3 Log dei Passaggi</h3>
+    <p>Pannello scrollabile (<code>#logPassaggi</code>) con <code>role="log"</code> e <code>aria-live="polite"</code>. Ogni riga ha un pallino colorato e un testo descrittivo che spiega cosa sta facendo l'algoritmo.</p>
+    <table>
+        <tr><th>Classe CSS</th><th>Pallino</th><th>Quando appare</th></tr>
+        <tr><td><code>.logInizio</code></td><td>🔵 Blu</td><td>All'avvio dell'algoritmo</td></tr>
+        <tr><td><code>.logPassata</code></td><td>⚫ Scuro</td><td>All'inizio di ogni nuova passata</td></tr>
+        <tr><td><code>.logConfronto</code></td><td>🔴 Rosso</td><td>Ad ogni confronto tra due elementi</td></tr>
+        <tr><td><code>.logScambio</code></td><td>🟠 Arancione</td><td>Quando avviene uno scambio</td></tr>
+        <tr><td><code>.logNoScambio</code></td><td>⚪ Grigio</td><td>Quando il minimo era già in posizione (Selection Sort)</td></tr>
+        <tr><td><code>.logMinimo</code></td><td>🟣 Viola</td><td>Quando viene trovato un nuovo minimo (Selection Sort)</td></tr>
+        <tr><td><code>.logOrdinata</code></td><td>🟢 Verde</td><td>Quando un elemento raggiunge la posizione definitiva</td></tr>
+        <tr><td><code>.logFine</code></td><td>🟢 Verde brillante</td><td>Al completamento o all'interruzione dell'algoritmo, con statistiche finali</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>7. Accessibilità BES/DSA</h2>
+    <ul>
+        <li>Font: Arial, sans-serif (alta leggibilità)</li>
+        <li>Interlinea: 1.6</li>
+        <li>Spaziatura caratteri: 0.05em</li>
+        <li>Sfondo: #fdfbf7 (crema, non bianco accecante)</li>
+        <li>Contrasto testo: #1a1a1a su sfondo chiaro</li>
+        <li>Focus visibile sui pulsanti (outline #f39c12)</li>
+        <li>Attributi <code>aria-label</code> su tutti i controlli interattivi</li>
+        <li>Layout responsive per schermi ≤ 600px</li>
+    </ul>
+</div>
+
+<div class="sezione">
+    <h2>8. Torre di Hanoi &mdash; Algoritmo Ricorsivo</h2>
+
+    <h3>8.1 Descrizione</h3>
+    <p>La Torre di Hanoi è un problema classico che dimostra il concetto di <strong>ricorsione</strong>.
+    Si hanno 3 pioli (A, B, C) e N dischi di dimensione crescente. L'obiettivo è spostare tutti i dischi
+    dal piolo A al piolo C, rispettando due regole: si può spostare solo un disco alla volta, e un disco
+    più grande non può mai stare sopra uno più piccolo.</p>
+
+    <h3>8.2 Pseudocodice</h3>
+    <pre style="background:#f4f4f4; padding:12px; border-radius:8px; font-size:0.9rem; overflow-x:auto;"><code>FUNZIONE risolviHanoi(n, origine, destinazione, ausiliario)
+    SE n = 1 (CASO BASE):
+        Sposta disco 1 da origine a destinazione
+        RITORNA
+
+    // CASO RICORSIVO (n > 1):
+    Passo 1: risolviHanoi(n-1, origine, ausiliario, destinazione)
+    Passo 2: Sposta disco n da origine a destinazione
+    Passo 3: risolviHanoi(n-1, ausiliario, destinazione, origine)
+FINE FUNZIONE</code></pre>
+
+    <h3>8.3 Relazione di Ricorrenza</h3>
+    <p><code>T(1) = 1</code> &nbsp;|&nbsp; <code>T(n) = 2·T(n-1) + 1</code> &nbsp;→&nbsp; <strong>T(n) = 2<sup>n</sup> - 1</strong></p>
+    <table>
+        <tr><th>Dischi (n)</th><th>Mosse (2<sup>n</sup>-1)</th><th>Profondità stack max</th></tr>
+        <tr><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>3</td><td>7</td><td>3</td></tr>
+        <tr><td>5</td><td>31</td><td>5</td></tr>
+        <tr><td>8</td><td>255</td><td>8</td></tr>
+    </table>
+
+    <h3>8.4 Complessità Computazionale</h3>
+    <table>
+        <tr><th>Caso</th><th>Complessità</th></tr>
+        <tr><td>Complessità temporale</td><td><strong>O(2<sup>n</sup>)</strong> &mdash; cresce esponenzialmente</td></tr>
+        <tr><td>Complessità spaziale (stack)</td><td><strong>O(n)</strong> &mdash; profondità massima = n livelli</td></tr>
+    </table>
+
+    <h3>8.5 Confronto con Algoritmi di Ordinamento</h3>
+    <table>
+        <tr><th>Algoritmo</th><th>Tempo</th><th>Spazio</th><th>Tipo</th></tr>
+        <tr><td>Bubble Sort</td><td>O(n²)</td><td>O(1)</td><td>Iterativo</td></tr>
+        <tr><td>Selection Sort</td><td>O(n²)</td><td>O(1)</td><td>Iterativo</td></tr>
+        <tr><td>Torre di Hanoi</td><td>O(2<sup>n</sup>)</td><td>O(n)</td><td>Ricorsivo</td></tr>
+    </table>
+    <p><em>Nota: O(2<sup>n</sup>) cresce molto più velocemente di O(n²). Per n=20: n²=400 ma 2<sup>20</sup>=1.048.576.</em></p>
+</div>
+
+<div class="sezione">
+    <h2>9. Visualizzazioni Didattiche &mdash; Torre di Hanoi</h2>
+
+    <h3>9.1 Call Stack Visivo</h3>
+    <p>Pannello laterale con blocchi <code>.bloccoChiamata</code> impilati come uno stack LIFO.
+    Ogni blocco mostra la chiamata <code>risolviHanoi(n, A, C, B)</code> e il livello di ricorsione.
+    Il bordo sinistro è colorato in base al livello (palette ciclica a 8 colori).
+    Animazione di ingresso (slide-in) e uscita (fade-out con classe <code>.inUscita</code>).</p>
+
+    <h3>9.2 Visualizzazione Memoria (Stack Frames)</h3>
+    <p>Pannello con sfondo scuro stile terminale (<code>#1a1a2e</code>). Ogni frame <code>.frameMemoria</code> mostra:</p>
+    <ul>
+        <li><strong>Indirizzo fittizio</strong> (rosso <code>#e94560</code>): decrescente da 0x7FF0, -0x10 per frame</li>
+        <li><strong>Nome funzione</strong> (ciano <code>#53d8fb</code>): <code>risolviHanoi()</code></li>
+        <li><strong>Variabili locali</strong> (giallo <code>#f1c40f</code>): <code>n=3 | orig=A | dest=C | aus=B</code></li>
+    </ul>
+    <p>Alla rimozione, il frame lampeggia in rosso scuro (<code>#3d0000</code>) simulando la deallocazione della memoria.</p>
+
+    <h3>9.3 Contatori e Info Memoria</h3>
+    <table>
+        <tr><th>Contatore</th><th>ID</th><th>Descrizione</th></tr>
+        <tr><td>🎯 Mosse</td><td><code>#contatoreMosse</code></td><td>Numero di mosse eseguite</td></tr>
+        <tr><td>📐 Previste</td><td><code>#contatoreMossePreviste</code></td><td>Mosse previste dalla formula 2<sup>n</sup>-1</td></tr>
+        <tr><td>📊 Profondità</td><td><code>#contatoreProfondita</code></td><td>Profondità corrente della ricorsione</td></tr>
+        <tr><td>📊 Frame attivi</td><td><code>#contatoreFrameAttivi</code></td><td>Numero di frame nello stack (nel pannello memoria)</td></tr>
+        <tr><td>📈 Prof. max</td><td><code>#contatoreProfonditaMax</code></td><td>Profondità massima raggiunta (nel pannello memoria)</td></tr>
+    </table>
+</div>
+
+<div class="sezione">
+    <h2>10. Funzioni principali (hanoi.js)</h2>
+    <table>
+        <tr><th>Funzione</th><th>Tipo</th><th>Descrizione</th></tr>
+        <tr><td><code>attendi(ms)</code></td><td>Promise</td><td>Pausa asincrona per animazioni</td></tr>
+        <tr><td><code>aggiornaContatoriHanoi()</code></td><td>Sincrona</td><td>Aggiorna contatori mosse/profondità nel DOM</td></tr>
+        <tr><td><code>aggiornaInfoMemoria()</code></td><td>Sincrona</td><td>Aggiorna frame attivi e profondità max</td></tr>
+        <tr><td><code>generaDischi(n)</code></td><td>Sincrona</td><td>Crea n dischi colorati sul piolo A</td></tr>
+        <tr><td><code>aggiungiPassaggioHanoi(tipo, msg)</code></td><td>Sincrona</td><td>Aggiunge riga al log con pallino colorato</td></tr>
+        <tr><td><code>aggiungiChiamataStack(n, o, d, a, l)</code></td><td>Sincrona</td><td>Push visivo: blocco colorato nel call stack</td></tr>
+        <tr><td><code>rimuoviChiamataStack()</code></td><td>Sincrona</td><td>Pop visivo dal call stack (animazione fade-out)</td></tr>
+        <tr><td><code>aggiungiFrameMemoria(n, o, d, a, l)</code></td><td>Sincrona</td><td>Aggiunge frame memoria con indirizzo hex</td></tr>
+        <tr><td><code>rimuoviFrameMemoria()</code></td><td>Sincrona</td><td>Rimuove frame con flash rosso di deallocazione</td></tr>
+        <tr><td><code>spostaDiscoAnimato(orig, dest)</code></td><td>Asincrona</td><td>Sposta disco con glow + bounce</td></tr>
+        <tr><td><code>risolviHanoi(n, o, d, a, livello)</code></td><td>Asincrona/Ricorsiva</td><td>Algoritmo ricorsivo principale</td></tr>
+        <tr><td><code>avviaHanoi()</code></td><td>Asincrona</td><td>Wrapper: prepara e lancia la simulazione</td></tr>
+        <tr><td><code>fermaHanoi()</code></td><td>Sincrona</td><td>Attiva il flag di interruzione cooperativa</td></tr>
+        <tr><td><code>resetHanoi()</code></td><td>Sincrona</td><td>Riporta tutto allo stato iniziale</td></tr>
+        <tr><td><code>gestisciMenuLaterale()</code></td><td>Sincrona</td><td>Event listener apertura/chiusura menu</td></tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubrica di Valutazione - Algoritmi Explorer</title>
+    <style>
+        /* === CSS Accessibile BES/DSA === */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            letter-spacing: 0.05em;
+            background-color: #fdfbf7;
+            color: #1a1a1a;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header { text-align: center; margin-bottom: 2rem; }
+        header h1 { font-size: 1.8rem; color: #2c3e50; margin-bottom: 0.3rem; }
+        header h2 { font-size: 1.3rem; font-weight: normal; color: #34495e; margin-bottom: 0.2rem; }
+        header p { font-size: 1rem; color: #555; }
+
+        /* Tabella principale */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.92rem;
+        }
+        th, td {
+            border: 1px solid #bbb;
+            padding: 0.7rem 0.6rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        thead th {
+            background-color: #2c3e50;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: center;
+        }
+        tbody tr:nth-child(even) { background-color: #f4f4f4; }
+        tbody tr:nth-child(odd)  { background-color: #fdfbf7; }
+        td:first-child, th:first-child { min-width: 140px; font-weight: bold; }
+
+        section { margin: 2rem 0; }
+        section h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 0.3rem;
+        }
+        ul { padding-left: 1.5rem; margin-top: 0.5rem; }
+        li { margin-bottom: 0.4rem; }
+        code { background: #eee; padding: 0.1em 0.4em; border-radius: 3px; }
+        footer { margin-top: 2rem; text-align: center; font-size: 0.85rem; color: #777; }
+
+        @media print {
+            body { padding: 1rem; font-size: 0.85rem; }
+            table { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============ INTESTAZIONE ============ -->
+<header>
+    <h1>Rubrica di Valutazione delle Competenze</h1>
+    <h2>Algoritmi Explorer &mdash; Prova di Laboratorio</h2>
+    <p>A.S. 2025/2026 &bull; Classe di concorso A-041 &bull; Informatica</p>
+</header>
+
+<!-- ============ GRIGLIA DI VALUTAZIONE ============ -->
+<section>
+    <h3>Griglia di Valutazione</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Competenza</th>
+                <th>Conoscenze</th>
+                <th>Abilita</th>
+                <th>Avanzato (9-10)</th>
+                <th>Intermedio (7-8)</th>
+                <th>Base (6)</th>
+                <th>Non raggiunto (&lt;6)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- a) Strutture dati -->
+            <tr>
+                <td>Strutture dati</td>
+                <td>Array monodimensionali, indici, generazione casuale con <code>Math.random()</code>, proprietà <code>length</code>.</td>
+                <td>Dichiarare, popolare e manipolare array; usare la funzione <code>generaArrayCasuale</code> per creare dataset di dimensione variabile.</td>
+                <td>Crea autonomamente array dinamici, parametrizza dimensione e intervallo, gestisce casi limite (array vuoto, un solo elemento) e ne spiega la complessità O(n).</td>
+                <td>Genera array casuali con parametri forniti, accede correttamente agli indici e sa spiegare il ruolo di <code>Math.floor</code> e <code>Math.random</code>.</td>
+                <td>Genera un array casuale seguendo l'esempio, riconosce indice e lunghezza ma necessita di guida per i casi limite.</td>
+                <td>Non riesce a generare l'array o confonde indice e valore; non distingue <code>length</code> da indice massimo.</td>
+            </tr>
+            <!-- b) Algoritmi di ordinamento — Bubble Sort -->
+            <tr>
+                <td>Bubble Sort</td>
+                <td>Confronto a coppie adiacenti, scambio (swap), flag di ottimizzazione <code>scambioAvvenuto</code>, complessità O(n²) caso peggiore e O(n) caso migliore.</td>
+                <td>Implementare <code>avviaBubbleSort</code> con cicli annidati, spiegare ogni passata, applicare il flag per terminazione anticipata.</td>
+                <td>Implementa Bubble Sort ottimizzato con flag, dimostra formalmente la complessità O(n²), sa quando l'ottimizzazione riduce a O(n) e confronta con Selection Sort.</td>
+                <td>Implementa correttamente Bubble Sort con cicli annidati, usa il flag di ottimizzazione e sa descrivere a parole la complessità quadratica.</td>
+                <td>Riproduce il Bubble Sort dallo pseudocodice fornito, esegue lo swap ma non sa spiegare il ruolo del flag né la complessità.</td>
+                <td>Non completa l'ordinamento o produce cicli infiniti; confonde confronto e scambio.</td>
+            </tr>
+            <!-- c) Algoritmi di ordinamento — Selection Sort -->
+            <tr>
+                <td>Selection Sort</td>
+                <td>Ricerca del minimo nel sottarray non ordinato, scambio con il primo elemento non ordinato, <code>minimoIndice</code>, complessità O(n²) in tutti i casi, al massimo n-1 scambi.</td>
+                <td>Implementare <code>avviaSelectionSort</code> con cicli annidati, individuare il minimo, eseguire un solo scambio per passata, evidenziare il minimo corrente con la classe <code>minimoCorrente</code>.</td>
+                <td>Implementa il Selection Sort, spiega perché fa O(n) scambi contro O(n²) del Bubble Sort, argomenta l'instabilità dell'algoritmo e propone esempi concreti.</td>
+                <td>Implementa correttamente il Selection Sort, aggiorna <code>minimoIndice</code> nel ciclo interno e sa descrivere la differenza nel numero di scambi rispetto al Bubble Sort.</td>
+                <td>Riproduce il Selection Sort seguendo lo pseudocodice, trova il minimo ma necessita di guida per gestire lo scambio e l'evidenziazione visiva.</td>
+                <td>Non riesce a individuare il minimo o esegue scambi errati; confonde l'indice del minimo con il valore del minimo.</td>
+            </tr>
+            <!-- d) Confronto tra algoritmi -->
+            <tr>
+                <td>Confronto tra algoritmi</td>
+                <td>Differenze tra Bubble Sort e Selection Sort: numero di confronti, numero di scambi, stabilità, adattività, caso migliore/peggiore.</td>
+                <td>Confrontare i due algoritmi su array di varie dimensioni e configurazioni; motivare quale sia più efficiente in termini di scambi e quale in termini di terminazione anticipata.</td>
+                <td>Analizza autonomamente vantaggi e svantaggi di entrambi, propone scenari d'uso specifici (es. array quasi ordinato → Bubble Sort; costo alto per scambio → Selection Sort), argomenta con notazione Big-O.</td>
+                <td>Distingue le due complessità, sa che il Bubble Sort può terminare prima e che il Selection Sort fa meno scambi; motiva con esempi concreti.</td>
+                <td>Riconosce che entrambi sono O(n²) ma non sa articolare le differenze pratiche senza guida del docente.</td>
+                <td>Non distingue i due algoritmi; non sa motivare vantaggi o svantaggi di nessuno dei due.</td>
+            </tr>
+            <!-- e) Programmazione asincrona -->
+            <tr>
+                <td>Programmazione asincrona</td>
+                <td>Event loop, <code>Promise</code>, <code>async/await</code>, <code>setTimeout</code>, interruzione cooperativa tramite flag booleano.</td>
+                <td>Usare <code>async/await</code> dentro <code>avviaBubbleSort</code> e <code>avviaSelectionSort</code> per animare gli scambi passo-passo; implementare <code>fermaEsecuzione</code> con flag.</td>
+                <td>Spiega l'event loop, scrive autonomamente la funzione <code>attendi(ms)</code> con Promise+setTimeout, implementa l'interruzione cooperativa comprendendo il modello single-thread.</td>
+                <td>Usa correttamente <code>await</code> per la pausa animata, implementa il flag di stop e sa descrivere perché <code>setTimeout</code> non blocca il thread.</td>
+                <td>Inserisce <code>async/await</code> seguendo l'esempio fornito, l'animazione funziona ma non sa spiegare il meccanismo della Promise.</td>
+                <td>Non riesce a integrare la pausa asincrona; il codice si blocca o l'animazione non si avvia.</td>
+            </tr>
+            <!-- f) Interazione DOM -->
+            <tr>
+                <td>Interazione DOM</td>
+                <td><code>getElementById</code>, <code>createElement</code>, <code>classList</code>, <code>addEventListener</code>, eventi <code>click</code> e <code>input</code>, <code>DOMContentLoaded</code>.</td>
+                <td>Creare barre grafiche con <code>disegnaBarre</code>, aggiungere etichette numeriche animate (<code>etichettaValore</code>), aggiornare altezze, testi e classi CSS durante l'animazione, collegare slider e pulsanti agli handler, gestire apertura/chiusura del menu laterale.</td>
+                <td>Gestisce il DOM in modo modulare, crea e rimuove elementi senza problemi, aggiorna la UI in tempo reale durante l'animazione senza flickering, implementa il toggle del menu laterale.</td>
+                <td>Crea le barre con <code>createElement</code>, aggiorna colori tramite <code>classList</code>, collega correttamente pulsanti e slider ai rispettivi handler.</td>
+                <td>Disegna le barre seguendo il codice fornito, collega un evento click ma necessita di aiuto per gestire lo slider.</td>
+                <td>Non riesce a collegare eventi o a generare elementi nel DOM; la pagina non risponde alle interazioni utente.</td>
+            </tr>
+            <!-- g) Pensiero computazionale -->
+            <tr>
+                <td>Pensiero computazionale</td>
+                <td>Notazione Big-O, ordinamento in-place (senza array ausiliario), stabilità, analisi caso migliore/medio/peggiore, spazio ausiliario O(1).</td>
+                <td>Analizzare la complessità temporale e spaziale di Bubble Sort e Selection Sort, motivare perché sono in-place, ragionare sulla stabilità e su possibili ottimizzazioni.</td>
+                <td>Calcola autonomamente Big-O di cicli annidati, dimostra spazio O(1), propone scenari di input per caso migliore/peggiore, argomenta stabilità vs instabilità e vantaggi/svantaggi.</td>
+                <td>Identifica la complessità O(n²) in entrambi, spiega il concetto di ordinamento in-place e distingue caso migliore da peggiore con esempi concreti.</td>
+                <td>Riconosce che entrambi gli algoritmi sono "lenti" e in-place, ma non formalizza la notazione Big-O senza guida del docente.</td>
+                <td>Non sa stimare la complessità; non distingue ordinamento in-place da quello con array ausiliario.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ============ CRITERI DI VERIFICA ============ -->
+<section>
+    <h3>Criteri di Verifica della Prova</h3>
+    <p>Il docente valuta la prova di laboratorio sulla base dei seguenti criteri:</p>
+    <ul>
+        <li><strong>Correttezza del codice</strong> — Il programma genera l'array, lo ordina con Bubble Sort e Selection Sort e lo visualizza tramite barre animate senza errori a runtime.</li>
+        <li><strong>Leggibilità e stile</strong> — Variabili e funzioni in <code>camelCase</code> con nomi autoesplicativi in italiano; indentazione coerente e codice ben strutturato.</li>
+        <li><strong>Commenti e documentazione</strong> — Ogni funzione è accompagnata da commenti che ne spiegano lo scopo, i parametri e la complessità computazionale.</li>
+        <li><strong>Comprensione orale</strong> — Lo studente sa spiegare a voce il funzionamento di Bubble Sort e Selection Sort, la complessità Big-O, le differenze tra i due e il ruolo di async/await nell'animazione.</li>
+        <li><strong>Gestione dell'interfaccia</strong> — L'applicazione risponde correttamente a pulsanti (Genera, Bubble Sort, Selection Sort, Ferma), slider (dimensione, velocità), menu laterale e aggiornamenti visivi in tempo reale.</li>
+        <li><strong>Capacità di debugging</strong> — Lo studente individua e corregge errori logici o sintattici inseriti dal docente, motivando la soluzione adottata.</li>
+        <li><strong>Inclusività BES/DSA</strong> — L'interfaccia rispetta i criteri di accessibilità: font leggibile, contrasto elevato, spaziatura adeguata, navigazione da tastiera e attributi ARIA.</li>
+    </ul>
+</section>
+
+<footer>
+    <p>Documento generato automaticamente &mdash; Algoritmi Explorer &mdash; A.S. 2025/2026</p>
+</footer>
+
+</body>
+</html>

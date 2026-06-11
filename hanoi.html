@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torre di Hanoi &mdash; Algoritmi Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav id="menuLaterale" class="menuLaterale" aria-label="Menu di navigazione principale">
+    <div class="intestazioneMenu">
+      <h2 class="titoloMenu">&#128218; Menu</h2>
+      <button id="btnChiudiMenu" class="btnChiudiMenu" aria-label="Chiudi menu">&times;</button>
+    </div>
+    <ul class="listaMenu">
+      <li><a href="index.html" class="linkMenu">&#127968; Home</a></li>
+      <li><a href="hanoi.html" class="linkMenu linkAttivo" aria-current="page">&#128508; Torre di Hanoi</a></li>
+      <li><a href="docs.html" class="linkMenu">&#128216; Documentazione</a></li>
+      <li><a href="valutazione.html" class="linkMenu">&#128203; Rubrica Valutazione</a></li>
+    </ul>
+  </nav>
+  <div id="overlayMenu" class="overlayMenu"></div>
+
+  <!-- =============================================
+       LAYOUT FULLSCREEN — Dashboard a schermo intero
+       Tutto rientra in 100vh senza scroll.
+       ============================================= -->
+  <div class="hanoiDashboard">
+
+    <!-- RIGA 1: Header compatto + controlli sulla stessa riga -->
+    <header class="hanoiHeader">
+      <button id="btnApriMenu" class="btnApriMenu" aria-label="Apri menu">&#9776;</button>
+      <h1>&#128508; Torre di Hanoi</h1>
+      <div class="hanoiControlliInline">
+        <button id="btnAvviaHanoi" aria-label="Avvia la simulazione">&#9654; Avvia</button>
+        <button id="btnFermaHanoi" aria-label="Ferma la simulazione">&#9209; Ferma</button>
+        <button id="btnResetHanoi" aria-label="Reset della simulazione">&#128260; Reset</button>
+        <div class="controlloSliderCompatto">
+          <label for="sliderNumeroDischi">Dischi: <strong id="valoreNumeroDischi">3</strong></label>
+          <input type="range" id="sliderNumeroDischi" min="1" max="8" value="3" aria-label="Numero di dischi">
+        </div>
+        <div class="controlloSliderCompatto">
+          <label for="sliderVelocitaHanoi">Vel: <strong id="valoreVelocitaHanoi">300</strong>ms</label>
+          <input type="range" id="sliderVelocitaHanoi" min="50" max="2000" value="300" aria-label="Velocita animazione">
+        </div>
+      </div>
+    </header>
+
+    <!-- RIGA 2: Area principale a 3 colonne -->
+    <div class="hanoiMain">
+
+      <!-- COLONNA SINISTRA: Complessita + Contatori + Didattica -->
+      <aside class="hanoiColonnaSx">
+
+        <!-- Tabella complessita -->
+        <div class="hanoiCardCompatta">
+          <h3 class="hanoiTitoloCard">&#128202; Confronto Complessit&agrave;</h3>
+          <table class="hanoiTabellaCompatta">
+            <thead>
+              <tr><th>Algoritmo</th><th>Tempo</th><th>Spazio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bubble Sort</td><td>O(n&sup2;)</td><td>O(1)</td></tr>
+              <tr><td>Selection Sort</td><td>O(n&sup2;)</td><td>O(1)</td></tr>
+              <tr class="rigaEvidenziata"><td><strong>Torre di Hanoi</strong></td><td><strong>O(2&#8319;)</strong></td><td><strong>O(n)</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="notaCompatta">&nbsp;T(n) = 2&middot;T(n-1) + 1 &rarr; <strong>2&#8319; &minus; 1</strong> mosse</p>
+        </div>
+
+        <!-- Contatori -->
+        <div class="hanoiCardCompatta">
+          <h3 class="hanoiTitoloCard">&#127919; Contatori</h3>
+          <div class="hanoiContatori">
+            <div class="hanoiContatore">
+              <span class="hanoiContatoreLabel">Mosse</span>
+              <span id="contatoreMosse" class="hanoiContatoreValore">0</span>
+            </div>
+            <div class="hanoiContatore">
+              <span class="hanoiContatoreLabel">Previste</span>
+              <span id="contatoreMossePreviste" class="hanoiContatoreValore">0</span>
+            </div>
+            <div class="hanoiContatore">
+              <span class="hanoiContatoreLabel">Profondit&agrave;</span>
+              <span id="contatoreProfondita" class="hanoiContatoreValore">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-spiegazione didattica -->
+        <div class="hanoiCardCompatta hanoiDidattica">
+          <h3 class="hanoiTitoloCard">&#128214; Ricorsione</h3>
+          <p><strong>Caso base:</strong> n=1 &rarr; sposta direttamente.</p>
+          <p><strong>Caso ricorsivo:</strong> sposta n-1 su B, muovi disco n su C, sposta n-1 su C.</p>
+          <p class="notaCompatta">&#9888;&#65039; O(2&#8319;) cresce molto pi&ugrave; velocemente di O(n&sup2;)!</p>
+        </div>
+
+      </aside>
+
+      <!-- COLONNA CENTRALE: I 3 pioli -->
+      <section class="hanoiAreaPioli" aria-label="Area dei pioli">
+        <div class="colonnaPiolo">
+          <div id="pioloA" class="piolo"></div>
+          <span class="etichettaPiolo">A (Origine)</span>
+        </div>
+        <div class="colonnaPiolo">
+          <div id="pioloB" class="piolo"></div>
+          <span class="etichettaPiolo">B (Ausiliario)</span>
+        </div>
+        <div class="colonnaPiolo">
+          <div id="pioloC" class="piolo"></div>
+          <span class="etichettaPiolo">C (Destinazione)</span>
+        </div>
+      </section>
+
+      <!-- COLONNA DESTRA: Log dei passaggi (più larga per leggibilità) -->
+      <aside class="hanoiColonnaDx">
+        <div class="hanoiPannelloLog">
+          <h3 class="titoloPannello">&#128203; Log dei passaggi</h3>
+          <div class="logPassaggi hanoiLogColonna" id="logPassaggiHanoi" role="log"
+               aria-live="polite" aria-label="Log dei passaggi">
+            <span class="messaggioIniziale">Premi &#9654; Avvia per iniziare la simulazione...</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- RIGA 3: Call Stack + Memoria in basso -->
+    <div class="hanoiBarraInferiore">
+
+      <div class="pannelloCallStack hanoiPannelloBottom">
+        <h3 class="titoloPannello">&#128218; Call Stack <span class="sottotitoloPannello">(chiamate attive)</span></h3>
+        <div id="contenitoreCallStack" class="contenitoreCallStack"></div>
+      </div>
+
+      <div class="pannelloMemoria hanoiPannelloBottom">
+        <h3 class="titoloPannello">&#128190; Memoria</h3>
+        <div class="infoMemoria">
+          <span>Frame: <strong id="contatoreFrameAttivi">0</strong></span>
+          <span>Max: <strong id="contatoreProfonditaMax">0</strong></span>
+        </div>
+        <div id="contenitoreMemoria" class="contenitoreMemoria"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="hanoi.js"></script>
+</body>
+</html>

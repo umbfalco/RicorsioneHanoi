@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoritmi Explorer</title>
+  <!-- Collegamento al foglio di stile esterno -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MENU LATERALE (Sidebar): navigazione tra le pagine dell'app -->
+  <nav id="menuLaterale" class="menuLaterale" aria-label="Menu di navigazione principale">
+    <div class="intestazioneMenu">
+      <h2 class="titoloMenu">📚 Menu</h2>
+      <button id="btnChiudiMenu" class="btnChiudiMenu" aria-label="Chiudi menu di navigazione">&times;</button>
+    </div>
+    <ul class="listaMenu">
+      <li><a href="index.html" class="linkMenu linkAttivo" aria-current="page">🏠 Home</a></li>
+      <li><a href="hanoi.html" class="linkMenu">🗼 Torre di Hanoi</a></li>
+      <li><a href="docs.html" class="linkMenu">📘 Documentazione</a></li>
+      <li><a href="valutazione.html" class="linkMenu">📋 Rubrica Valutazione</a></li>
+    </ul>
+  </nav>
+
+  <!-- OVERLAY scuro: si attiva quando il menu è aperto su mobile -->
+  <div id="overlayMenu" class="overlayMenu"></div>
+
+  <!-- CONTENUTO PRINCIPALE: tutto il corpo della pagina -->
+  <div class="contenutoPrincipale">
+
+    <!-- HEADER: Intestazione principale della pagina -->
+    <header>
+      <button id="btnApriMenu" class="btnApriMenu" aria-label="Apri menu di navigazione">&#9776;</button>
+      <h1>Algoritmi Explorer</h1>
+      <p class="sottotitolo">Visualizzatore interattivo di algoritmi di ordinamento</p>
+    </header>
+
+    <!-- SEZIONE CONTROLLI: Pannello con pulsanti e slider -->
+    <section class="sezioneControlli" aria-label="Pannello di controllo">
+
+      <!-- Gruppo pulsanti: ogni bottone attiva una funzione diversa -->
+      <div class="gruppoPulsanti">
+        <button id="btnGeneraArray" aria-label="Genera un nuovo array casuale">Genera Array</button>
+        <button id="btnAvviaBubbleSort" aria-label="Avvia l'ordinamento Bubble Sort">Bubble Sort</button>
+        <button id="btnAvviaSelectionSort" aria-label="Avvia l'ordinamento Selection Sort">Selection Sort</button>
+        <button id="btnFerma" aria-label="Ferma l'ordinamento in corso">Ferma</button>
+      </div>
+
+      <!-- Gruppo slider: dimensione dell'array e velocità animazione -->
+      <div class="gruppoSlider">
+
+        <!-- Slider dimensione array -->
+        <div class="controlloSlider">
+          <label for="sliderDimensione">Dimensione Array: <span id="valoreDimensione">20</span></label>
+          <input type="range" id="sliderDimensione" min="5" max="50" value="20"
+                 aria-label="Dimensione dell'array">
+        </div>
+
+        <!-- Slider velocità animazione (ms) -->
+        <div class="controlloSlider">
+          <label for="sliderVelocita">Velocità (ms): <span id="valoreVelocita">100</span></label>
+          <input type="range" id="sliderVelocita" min="10" max="500" value="100"
+                 aria-label="Velocità dell'animazione in millisecondi">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MAIN: Area dove vengono disegnate le barre che rappresentano l'array -->
+    <main>
+      <div id="contenitoreBarre" class="contenitore-barre" role="region"
+           aria-label="Visualizzazione grafica dell'array tramite barre">
+        <!-- Le barre verranno generate dinamicamente da app.js -->
+      </div>
+
+      <!-- PANNELLO SPIEGAZIONE: legenda, contatori e log grafico dei passaggi -->
+      <section class="pannelloSpiegazione" aria-label="Spiegazione grafica dei passaggi">
+
+        <!-- Legenda colori: spiega il significato di ogni colore delle barre -->
+        <div class="legenda">
+          <h3 class="titoloLegenda">🎨 Legenda Colori</h3>
+          <div class="vociLegenda">
+            <span class="voceLegenda"><span class="indicatoreColore coloreNormale"></span> Normale</span>
+            <span class="voceLegenda"><span class="indicatoreColore coloreConfronto"></span> Confronto</span>
+            <span class="voceLegenda"><span class="indicatoreColore coloreScambio"></span> Scambio</span>
+            <span class="voceLegenda"><span class="indicatoreColore coloreMinimo"></span> Minimo corrente</span>
+            <span class="voceLegenda"><span class="indicatoreColore coloreOrdinata"></span> Posizione finale</span>
+          </div>
+        </div>
+
+        <!-- Contatori in tempo reale: passata, confronti e scambi -->
+        <div class="contatori">
+          <div class="contatore">
+            <span class="etichettaContatore">📋 Passata:</span>
+            <span id="contatorePassata" class="valoreContatore">0</span>
+          </div>
+          <div class="contatore">
+            <span class="etichettaContatore">🔍 Confronti:</span>
+            <span id="contatoreConfronti" class="valoreContatore">0</span>
+          </div>
+          <div class="contatore">
+            <span class="etichettaContatore">🔄 Scambi:</span>
+            <span id="contatoreScambi" class="valoreContatore">0</span>
+          </div>
+        </div>
+
+        <!-- Log dei passaggi: ogni azione dell'algoritmo viene descritta qui -->
+        <div class="logPassaggi" id="logPassaggi" role="log"
+             aria-live="polite" aria-label="Log dei passaggi dell'algoritmo">
+          <p class="messaggioIniziale">Premi un pulsante di ordinamento per iniziare la simulazione...</p>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Laboratorio di Informatica &mdash; Classe A041</p>
+    </footer>
+
+  </div>
+
+  <!-- Collegamento allo script JavaScript principale -->
+  <script src="app.js"></script>
+</body>
+</html>
