@@ -12,7 +12,7 @@
 
 Classe di concorso **A-041** &mdash; A.S. 2025/2026
 
-[**Apri la Demo**](https://umbfalco.github.io/RicorsioneHanoi/hanoi.html)
+[**Demo Ordinamento**](https://umbfalco.github.io/AlgoritmiExplorer/index.html) &nbsp;&bull;&nbsp; [**Demo Torre di Hanoi**](https://umbfalco.github.io/AlgoritmiExplorer/hanoi.html)
 
 </div>
 
