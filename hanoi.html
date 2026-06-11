@@ -89,12 +89,27 @@
           </div>
         </div>
 
-        <!-- Mini-spiegazione didattica -->
-        <div class="hanoiCardCompatta hanoiDidattica">
-          <h3 class="hanoiTitoloCard">&#128214; Ricorsione</h3>
-          <p><strong>Caso base:</strong> n=1 &rarr; sposta direttamente.</p>
-          <p><strong>Caso ricorsivo:</strong> sposta n-1 su B, muovi disco n su C, sposta n-1 su C.</p>
-          <p class="notaCompatta">&#9888;&#65039; O(2&#8319;) cresce molto pi&ugrave; velocemente di O(n&sup2;)!</p>
+        <!-- Pseudocodice della ricorsione -->
+        <div class="hanoiCardCompatta hanoiPseudocodice">
+          <h3 class="hanoiTitoloCard">&#128196; Pseudocodice</h3>
+          <pre class="codicePseudo"><code><strong>FUNZIONE</strong> risolviHanoi(n, orig, dest, aus)
+
+  <em class="pseudoCasoBase">// --- CASO BASE ---</em>
+  <strong>SE</strong> n = 1 :
+    sposta disco da orig a dest
+    <strong>RITORNA</strong>
+
+  <em class="pseudoCasoRicorsivo">// --- CASO RICORSIVO ---</em>
+  <em>// Passo 1:</em> sposta n-1 dischi
+  risolviHanoi(n-1, orig, <strong>aus</strong>, dest)
+
+  <em>// Passo 2:</em> sposta disco n
+  sposta disco n da orig a dest
+
+  <em>// Passo 3:</em> sposta n-1 dischi
+  risolviHanoi(n-1, <strong>aus</strong>, dest, orig)
+
+<strong>FINE FUNZIONE</strong></code></pre>
         </div>
 
       </aside>
@@ -115,7 +130,7 @@
         </div>
       </section>
 
-      <!-- COLONNA DESTRA: Log dei passaggi (più larga per leggibilità) -->
+      <!-- COLONNA DESTRA: Log dei passaggi -->
       <aside class="hanoiColonnaDx">
         <div class="hanoiPannelloLog">
           <h3 class="titoloPannello">&#128203; Log dei passaggi</h3>
@@ -128,24 +143,11 @@
 
     </div>
 
-    <!-- RIGA 3: Call Stack + Memoria in basso -->
-    <div class="hanoiBarraInferiore">
-
-      <div class="pannelloCallStack hanoiPannelloBottom">
-        <h3 class="titoloPannello">&#128218; Call Stack <span class="sottotitoloPannello">(chiamate attive)</span></h3>
-        <div id="contenitoreCallStack" class="contenitoreCallStack"></div>
-      </div>
-
-      <div class="pannelloMemoria hanoiPannelloBottom">
-        <h3 class="titoloPannello">&#128190; Memoria</h3>
-        <div class="infoMemoria">
-          <span>Frame: <strong id="contatoreFrameAttivi">0</strong></span>
-          <span>Max: <strong id="contatoreProfonditaMax">0</strong></span>
-        </div>
-        <div id="contenitoreMemoria" class="contenitoreMemoria"></div>
-      </div>
-
-    </div>
+    <!-- Contenitori nascosti per compatibilita' JS (non visualizzati) -->
+    <div id="contenitoreCallStack" style="display:none"></div>
+    <div id="contenitoreMemoria" style="display:none"></div>
+    <span id="contatoreFrameAttivi" style="display:none">0</span>
+    <span id="contatoreProfonditaMax" style="display:none">0</span>
 
   </div>
 

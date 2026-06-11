@@ -574,12 +574,12 @@ footer {
    =================================================== */
 
 /* --- DASHBOARD WRAPPER ---
-   Occupa l'intero viewport. Usa CSS Grid con 3 righe:
-   header (auto) | main (si espande) | barra inferiore (150px). */
+   Occupa l'intero viewport. Usa CSS Grid con 2 righe:
+   header (auto) | main (si espande). */
 .hanoiDashboard {
   height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr 150px;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   background-color: #fdfbf7;
 }
@@ -647,14 +647,15 @@ footer {
 }
 
 /* --- AREA PRINCIPALE: 3 colonne ---
-   Sinistra (info) | Centro (pioli) | Destra (log, più larga) */
+   Proporzioni flessibili: si adattano a qualsiasi risoluzione.
+   minmax() garantisce leggibilita' su schermi piccoli (videoproiettori). */
 .hanoiMain {
   display: grid;
-  grid-template-columns: 220px 1fr 320px;
+  grid-template-columns: minmax(280px, 1.2fr) minmax(200px, 1.5fr) minmax(260px, 1.3fr);
   gap: 10px;
   padding: 10px;
   overflow: hidden;
-  min-height: 0;  /* Fondamentale per impedire overflow in grid */
+  min-height: 0;
 }
 
 /* --- COLONNA SINISTRA: card impilate --- */
@@ -662,7 +663,7 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  overflow-y: auto;
+  overflow: hidden;
   min-height: 0;
 }
 
@@ -747,16 +748,59 @@ footer {
   line-height: 1.2;
 }
 
-/* Mini-didattica */
-.hanoiDidattica p {
-  font-size: 0.75rem;
-  margin-bottom: 3px;
-  color: #1a1a1a;
-  line-height: 1.4;
+/* Riquadro pseudocodice */
+.hanoiPseudocodice {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.codicePseudo {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #1e2a3a;
+  color: #ecf0f1;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: pre;
+  margin: 0;
+}
+
+.codicePseudo code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.codicePseudo strong {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.codicePseudo em {
+  color: #7f8c8d;
+  font-style: normal;
+}
+
+.codicePseudo .pseudoCasoBase {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+.codicePseudo .pseudoCasoRicorsivo {
+  color: #3498db;
+  font-weight: bold;
 }
 
 /* --- COLONNA CENTRALE: Area pioli ---
-   Altezza limitata, non prende tutto il viewport. */
+   Compatta, senza spazio bianco in alto. */
 .hanoiAreaPioli {
   display: flex;
   justify-content: space-around;
@@ -764,22 +808,23 @@ footer {
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 12px 12px 8px;
+  padding: 8px 8px 6px;
   min-height: 0;
   overflow: hidden;
 }
 
-/* Piolo: altezza adattiva ma contenuta */
+/* Piolo: ridotto, larghezza relativa al contenitore */
 .hanoiAreaPioli .piolo {
-  min-height: 120px;
-  max-height: 340px;
+  min-height: 100px;
+  max-height: 280px;
   height: 100%;
-  width: 180px;
+  width: 80%;
+  max-width: 160px;
 }
 
 .hanoiAreaPioli .colonnaPiolo {
   height: 100%;
-  max-height: 380px;
+  max-height: 310px;
 }
 
 .hanoiAreaPioli .etichettaPiolo {
@@ -832,62 +877,6 @@ footer {
   font-size: 0.8rem;
 }
 
-/* --- BARRA INFERIORE: Call Stack + Memoria affiancati --- */
-.hanoiBarraInferiore {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 6px 10px;
-  background-color: #f4f4f4;
-  border-top: 2px solid #2c3e50;
-  overflow: hidden;
-  min-height: 0;
-}
-
-/* Pannelli compatti nella barra inferiore */
-.hanoiPannelloBottom {
-  border-radius: 8px;
-  padding: 6px 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.hanoiPannelloBottom .titoloPannello {
-  font-size: 0.78rem;
-  margin-bottom: 3px;
-  flex-shrink: 0;
-}
-
-.sottotitoloPannello {
-  font-size: 0.65rem;
-  font-weight: normal;
-  color: #7f8c8d;
-  font-style: italic;
-}
-
-.hanoiPannelloBottom .infoMemoria {
-  font-size: 0.7rem;
-  gap: 8px;
-  margin-bottom: 4px;
-  flex-shrink: 0;
-}
-
-.hanoiPannelloBottom .contenitoreCallStack {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
-  overflow-y: auto;
-}
-
-.hanoiPannelloBottom .contenitoreMemoria {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
-  overflow-y: auto;
-}
 
 
 /* Colonna singolo piolo: contiene piolo + etichetta */
@@ -1163,34 +1152,109 @@ footer {
   color: #e67e22;
 }
 
-/* --- RESPONSIVE TABLET (Hanoi dashboard) --- */
+/* --- RESPONSIVE: Videoproiettori e schermi fino a 1100px --- */
 @media (max-width: 1100px) {
   .hanoiMain {
-    grid-template-columns: 180px 1fr 260px;
+    grid-template-columns: minmax(240px, 1.1fr) minmax(180px, 1.4fr) minmax(220px, 1.2fr);
+    gap: 8px;
+    padding: 8px;
   }
   .hanoiAreaPioli .piolo {
-    width: 140px;
+    width: 120px;
+    max-height: 240px;
+  }
+  .hanoiAreaPioli .colonnaPiolo {
+    max-height: 270px;
+  }
+  .codicePseudo {
+    font-size: 0.65rem;
+    line-height: 1.4;
+    padding: 6px 10px;
+  }
+  .hanoiTabellaCompatta {
+    font-size: 0.68rem;
+  }
+  .hanoiContatoreValore {
+    font-size: 1.1rem;
+  }
+  .hanoiHeader h1 {
+    font-size: 1rem;
+  }
+  .hanoiControlliInline button {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .controlloSliderCompatto input[type="range"] {
+    width: 60px;
   }
 }
 
+/* --- RESPONSIVE: Schermi piccoli / proiettori 1024x768 --- */
 @media (max-width: 900px) {
   .hanoiDashboard {
     height: auto;
     min-height: 100vh;
   }
   .hanoiMain {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .hanoiColonnaSx {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hanoiColonnaSx .hanoiCardCompatta {
+    flex: 1;
+    min-width: 200px;
+  }
+  .hanoiAreaPioli {
+    grid-column: 1;
+  }
+  .hanoiColonnaDx {
+    grid-column: 2;
+  }
+  .hanoiAreaPioli .piolo {
+    width: 100%;
+    min-height: 150px;
   }
   .hanoiHeader {
     flex-wrap: wrap;
+    gap: 8px;
   }
   .hanoiControlliInline {
     flex-wrap: wrap;
     margin-left: 0;
+    gap: 6px;
+  }
+  .codicePseudo {
+    font-size: 0.65rem;
+    white-space: pre-wrap;
+  }
+}
+
+/* --- RESPONSIVE: Mobile (meno di 600px) --- */
+@media (max-width: 600px) {
+  .hanoiMain {
+    grid-template-columns: 1fr;
+  }
+  .hanoiColonnaSx {
+    flex-direction: column;
+  }
+  .hanoiColonnaSx .hanoiCardCompatta {
+    min-width: 0;
+  }
+  .hanoiAreaPioli {
+    grid-column: 1;
+    min-height: 200px;
+  }
+  .hanoiColonnaDx {
+    grid-column: 1;
   }
   .hanoiAreaPioli .piolo {
-    width: 100%;
+    min-height: 120px;
+    max-height: 200px;
   }
 }
 
