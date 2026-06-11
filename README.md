@@ -3,8 +3,11 @@
 Web App didattica per il laboratorio di Informatica (classe di concorso A-041).  
 Permette agli studenti di visualizzare e comprendere il funzionamento degli algoritmi attraverso animazioni interattive, spiegazioni passo-passo e strumenti di analisi della complessità computazionale.
 
+**Realizzato da:** Prof. Umberto Falcomat&agrave;  
 **Tecnologie:** HTML5, CSS3, Vanilla JavaScript — nessun framework esterno.  
 **Accessibilità:** interfaccia conforme alle linee guida BES/DSA (font ad alta leggibilità, contrasto elevato, interlinea aumentata).
+
+&#128279; **Demo online:** [https://umbfalco.github.io/RicorsioneHanoi/hanoi.html](https://umbfalco.github.io/RicorsioneHanoi/hanoi.html)
 
 ---
 
