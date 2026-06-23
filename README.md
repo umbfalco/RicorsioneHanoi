@@ -83,6 +83,6 @@ AlgoritmiExplorer/
 
 <div align="center">
 
-**A.S. 2025/2026** &mdash; Laboratorio di Informatica &mdash; Prof. Umberto Falcomat&agrave;
+**A.S. 2025/2026** &mdash; Laboratorio di Informatica &mdash; Umberto Falcomat&agrave;
 
 </div>
